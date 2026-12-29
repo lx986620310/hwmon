@@ -150,6 +150,28 @@ section{max-width:1120px;margin:0 auto;padding:72px 24px;}
 .dl-item .txt span{font-size:12.5px;color:var(--sub);}
 .dl-item .txt a{color:var(--blue);border-bottom:1px dashed rgba(90,169,255,.5);}
 
+.brand .ver-badge{font-size:11px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;color:var(--green);background:rgba(111,208,140,.1);border:1px solid rgba(111,208,140,.28);}
+
+/* ===== 版本记录 ===== */
+.versions{display:flex;flex-direction:column;gap:16px;max-width:860px;margin:0 auto;}
+.ver-card{padding:24px 26px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);}
+.ver-card.latest{border-color:rgba(111,208,140,.35);box-shadow:0 14px 40px rgba(0,0,0,.25);}
+.ver-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.ver-name{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;}
+.ver-tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(111,208,140,.14);color:var(--green);border:1px solid rgba(111,208,140,.3);}
+.ver-date{font-size:12.5px;color:var(--dim);}
+.ver-notes{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.ver-notes li{font-size:13.5px;color:var(--sub);padding-left:16px;position:relative;}
+.ver-notes li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);}
+.ver-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+.ver-dl{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-size:13.5px;font-weight:700;background:rgba(111,208,140,.13);color:var(--green);border:1px solid rgba(111,208,140,.3);transition:background .2s;}
+.ver-dl:hover{background:rgba(111,208,140,.22);}
+.ver-meta{font-size:12.5px;color:var(--dim);}
+.ver-sha{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:8px 12px;}
+.ver-sha span{flex:none;font-weight:700;color:var(--sub);}
+.ver-sha code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;line-height:1.5;}
+.ver-empty{text-align:center;font-size:13px;color:var(--dim);padding:8px;}
+
 /* ===== FAQ ===== */
 .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
 .qa{padding:22px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);}
@@ -202,14 +224,16 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <a class="brand" href="#top">
       <img src="icon.png" alt="硬件温度监控图标">
       <span>硬件温度监控</span>
+      <span class="ver-badge" data-latest-ver>v1.0</span>
     </a>
     <nav class="nav-links">
       <a href="#features">功能特性</a>
       <a href="#highlights">为什么选它</a>
       <a href="#download">下载使用</a>
+      <a href="#versions">版本记录</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-nav" href="hwmon-v1.0.zip" download>
+    <a class="btn btn-nav js-download" href="hwmon-v1.0.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       下载
     </a>
@@ -223,9 +247,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
     <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘的 12 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次，随开随用。</p>
     <div class="hero-cta">
-      <a class="btn btn-main" href="hwmon-v1.0.zip" download>
+      <a class="btn btn-main js-download" href="hwmon-v1.0.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        立即下载 v1.0
+        立即下载 <span data-latest-ver>v1.0</span>
       </a>
       <a class="btn btn-ghost" href="#features">先看看功能</a>
     </div>
@@ -341,11 +365,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="dl-left">
         <h2>下载并开始监控</h2>
         <p>下载 ZIP 压缩包，解压到任意文件夹，双击「硬件温度监控.exe」即可运行。首次启动请在系统权限弹窗点「是」。</p>
-        <a class="btn-dl" href="hwmon-v1.0.zip" download>
+        <a class="btn-dl js-download" href="hwmon-v1.0.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          下载 硬件温度监控 v1.0
+          下载 硬件温度监控 <span data-latest-ver>v1.0</span>
         </a>
-        <div class="dl-note">文件名：硬件温度监控-v1.0.zip · 约 1.6 MB · 适用于 Windows 10 / 11 64 位</div>
+        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.0.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
       </div>
       <div class="dl-info">
         <div class="dl-item">
@@ -366,6 +390,34 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== 版本记录 ===== -->
+<section id="versions" style="padding-top:26px">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">Version History</div>
+    <h2>版本记录</h2>
+    <p>每个版本的安装包与校验码都会保留在仓库中，可随时下载最新版或回退旧版本。</p>
+  </div>
+  <div class="versions" id="versionList">
+    <!-- 静态兜底：脚本会读取 versions.json 后自动渲染最新列表 -->
+    <article class="ver-card latest">
+      <div class="ver-top">
+        <div class="ver-name">v1.0 <span class="ver-tag">最新</span></div>
+        <div class="ver-date">2026-12-29</div>
+      </div>
+      <ul class="ver-notes">
+        <li>首个公开版本：CPU / 显卡使用率与温度同行显示，另有 CPU 功耗、显卡功耗、整机功耗估算、内存使用率、主板三路温度、硬盘温度，共 12 项读数。</li>
+        <li>每秒刷新一次，支持窗口置顶，窗口尺寸 300×560。</li>
+        <li>配套提供开机自启设置指引与 PawnIO 传感器驱动说明。</li>
+      </ul>
+      <div class="ver-foot">
+        <a class="ver-dl" href="hwmon-v1.0.zip" download>下载 v1.0</a>
+        <span class="ver-meta">hwmon-v1.0.zip · 1.6 MB</span>
+      </div>
+      <div class="ver-sha"><span>SHA-256</span><code>6b97c91866464704e54fd539c0f8bce585aab369dbbf33d2db27fc2fa0255b37</code></div>
+    </article>
   </div>
 </section>
 
@@ -410,7 +462,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <img src="icon.png" alt="图标">
       <span>硬件温度监控</span>
     </div>
-    <div>传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
+    <div>当前版本 <span data-latest-ver>v1.0</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
   </div>
 </footer>
 
@@ -428,6 +480,79 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     });
   },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){ io.observe(e); });
+})();
+
+// 版本管理：读取 versions.json，自动更新全站版本号、下载链接和历史版本列表
+(function(){
+  var listEl = document.getElementById('versionList');
+  if(!listEl) return;
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function renderList(releases, latest){
+    listEl.innerHTML = '';
+    releases.forEach(function(rel){
+      var isLatest = rel.version === latest;
+      var card = el('article', 'ver-card' + (isLatest ? ' latest' : ''));
+      var top = el('div', 'ver-top');
+      var name = el('div', 'ver-name', 'v' + rel.version);
+      if(isLatest) name.appendChild(el('span', 'ver-tag', '最新'));
+      top.appendChild(name);
+      top.appendChild(el('div', 'ver-date', rel.date || ''));
+      card.appendChild(top);
+
+      var notes = el('ul', 'ver-notes');
+      (rel.notes || []).forEach(function(note){
+        notes.appendChild(el('li', '', note));
+      });
+      if(notes.childNodes.length) card.appendChild(notes);
+
+      var foot = el('div', 'ver-foot');
+      if(rel.file){
+        var dl = el('a', 'ver-dl', '下载 v' + rel.version);
+        dl.href = rel.file;
+        dl.setAttribute('download', '');
+        foot.appendChild(dl);
+      }
+      foot.appendChild(el('span', 'ver-meta', (rel.file || '') + (rel.size ? ' · ' + rel.size : '')));
+      card.appendChild(foot);
+
+      if(rel.sha256){
+        var sha = el('div', 'ver-sha');
+        sha.appendChild(el('span', '', 'SHA-256'));
+        sha.appendChild(el('code', '', rel.sha256));
+        card.appendChild(sha);
+      }
+      listEl.appendChild(card);
+    });
+    if(!releases.length) listEl.appendChild(el('div', 'ver-empty', '暂无版本记录'));
+  }
+
+  function applyLatest(data){
+    if(!data || !data.releases || !data.releases.length) return;
+    var sorted = data.releases.slice().sort(function(a, b){
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+    var latest = data.latest || sorted[0].version;
+    var rel = sorted.filter(function(r){ return r.version === latest; })[0] || sorted[0];
+    if(rel.file){
+      document.querySelectorAll('a.js-download').forEach(function(a){ a.href = rel.file; });
+    }
+    document.querySelectorAll('[data-latest-ver]').forEach(function(n){ n.textContent = 'v' + latest; });
+    document.querySelectorAll('[data-latest-file]').forEach(function(n){ n.textContent = rel.file || ''; });
+    document.querySelectorAll('[data-latest-size]').forEach(function(n){ n.textContent = rel.size || ''; });
+    renderList(sorted, latest);
+  }
+
+  fetch('versions.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(applyLatest)
+    .catch(function(){ /* 离线或读取失败时保留静态兜底内容 */ });
 })();
 </script>
 </body>
