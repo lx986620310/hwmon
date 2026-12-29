@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬件温度监控 · 轻量实时硬件监控工具</title>
+<meta name="description" content="硬件温度监控是一款轻量的 Windows 实时硬件监控小工具：CPU / 显卡温度与使用率、整机功耗估算、内存占用、主板与硬盘温度，12 项数据每秒刷新，免安装直接使用。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#11131a;
+  --bg-2:#0b0d12;
+  --panel:rgba(255,255,255,.045);
+  --panel-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09);
+  --text:#e8eaed;
+  --sub:#9aa4b5;
+  --dim:#6e7889;
+  --green:#6fd08c;
+  --amber:#ffd166;
+  --orange:#f2a13e;
+  --red:#f26b6b;
+  --blue:#5aa9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== 背景光斑 ===== */
+.bg-glow{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 520px at 82% -8%,rgba(111,208,140,.16),transparent 60%),
+  radial-gradient(800px 500px at 6% 10%,rgba(255,161,62,.12),transparent 60%),
+  radial-gradient(700px 500px at 50% 110%,rgba(90,169,255,.08),transparent 60%),
+  linear-gradient(180deg,#11131a 0%,#0c0e14 100%);}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 85% 60% at 50% 10%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 10%,#000 30%,transparent 80%);}
+
+/* ===== 导航 ===== */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(15,17,24,.72);border-bottom:1px solid var(--line);}
+.nav-iner{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:.5px;}
+.brand img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 18px rgba(90,169,255,.25);}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--sub);}
+.nav-links a{transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:700;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .2s;border:none;font-family:inherit;}
+.btn:active{transform:translateY(1px) scale(.985);}
+.btn-nav{padding:9px 18px;font-size:13.5px;background:linear-gradient(135deg,var(--green),#3fb37c);color:#062015;box-shadow:0 6px 20px rgba(111,208,140,.22);}
+.btn-nav:hover{box-shadow:0 8px 26px rgba(111,208,140,.36);}
+
+/* ===== HERO ===== */
+.hero{max-width:1120px;margin:0 auto;padding:76px 24px 40px;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:12.5px;color:var(--green);background:rgba(111,208,140,.1);border:1px solid rgba(111,208,140,.25);margin-bottom:22px;}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:54px;line-height:1.18;font-weight:900;letter-spacing:1px;margin-bottom:10px;}
+h1 .grad{background:linear-gradient(100deg,var(--green) 0%,var(--amber) 55%,var(--orange) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.subtitle{font-size:17px;color:var(--sub);max-width:520px;margin:16px 0 32px;font-weight:400;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+.btn-main{padding:15px 30px;font-size:16px;background:linear-gradient(135deg,var(--green),#45b986);color:#052014;box-shadow:0 10px 30px rgba(111,208,140,.28);}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(111,208,140,.42);}
+.btn-ghost{padding:15px 26px;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--text);}
+.btn-ghost:hover{background:var(--panel-2);}
+.btn-main svg,.btn-ghost svg,.btn-nav svg{width:18px;height:18px;flex:none;}
+.meta-row{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--dim);}
+.meta-row b{display:block;color:var(--text);font-size:15px;font-weight:700;margin-bottom:1px;}
+.meta-row div{position:relative;padding-left:14px;}
+.meta-row div::before{content:"";position:absolute;left:0;top:5px;bottom:3px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--green),var(--amber));}
+
+/* 窗口展示 */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:500px;}
+.glow-ring{position:absolute;width:420px;height:420px;border-radius:50%;background:conic-gradient(from 120deg,rgba(111,208,140,.28),rgba(255,209,102,.24),rgba(90,169,255,.18),rgba(111,208,140,.28));filter:blur(70px);z-index:0;}
+.phone-frame{position:relative;z-index:2;border-radius:22px;padding:8px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);animation:float 6s ease-in-out infinite;}
+.phone-frame img{border-radius:16px;width:292px;height:auto;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(22,26,36,.82);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:12.5px;color:var(--sub);white-space:nowrap;}
+.chip b{font-size:15px;font-weight:800;}
+.chip .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none;}
+.chip1{top:34px;left:2px;animation:float 6s ease-in-out infinite .5s;}
+.chip1 b{color:var(--green);}
+.chip1 .ic{background:rgba(111,208,140,.15);}
+.chip2{bottom:70px;right:0;animation:float 6s ease-in-out infinite 1.2s;}
+.chip2 b{color:var(--amber);}
+.chip2 .ic{background:rgba(255,209,102,.15);}
+.chip3{bottom:6px;left:26px;animation:float 6s ease-in-out infinite .9s;}
+.chip3 b{color:var(--blue);}
+.chip3 .ic{background:rgba(90,169,255,.15);}
+
+/* ===== 通用 section ===== */
+section{max-width:1120px;margin:0 auto;padding:72px 24px;}
+.sec-head{text-align:center;margin-bottom:48px;}
+.sec-kicker{font-size:12.5px;font-weight:700;letter-spacing:2.5px;color:var(--green);text-transform:uppercase;margin-bottom:10px;}
+.sec-head h2{font-size:34px;font-weight:800;letter-spacing:.5px;}
+.sec-head p{color:var(--sub);font-size:15px;margin-top:12px;}
+
+/* ===== 功能卡片 ===== */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{position:relative;padding:26px 24px 24px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;overflow:hidden;}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(340px 140px at 20% 0%,rgba(255,255,255,.08),transparent 70%);opacity:0;transition:opacity .25s;}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.18);box-shadow:0 18px 42px rgba(0,0,0,.35);}
+.card:hover::after{opacity:1;}
+.card .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:18px;}
+.card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+.card p{font-size:13.5px;color:var(--sub);line-height:1.75;}
+.c-green .ico{background:rgba(111,208,140,.14);box-shadow:inset 0 0 0 1px rgba(111,208,140,.25);}
+.c-amber .ico{background:rgba(255,209,102,.13);box-shadow:inset 0 0 0 1px rgba(255,209,102,.25);}
+.c-blue .ico{background:rgba(90,169,255,.13);box-shadow:inset 0 0 0 1px rgba(90,169,255,.25);}
+.c-red .ico{background:rgba(242,107,107,.13);box-shadow:inset 0 0 0 1px rgba(242,107,107,.25);}
+.c-orange .ico{background:rgba(242,161,62,.13);box-shadow:inset 0 0 0 1px rgba(242,161,62,.25);}
+.c-purple .ico{background:rgba(167,139,250,.13);box-shadow:inset 0 0 0 1px rgba(167,139,250,.25);}
+.card .live{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--sub);}
+.card .live i{font-style:normal;font-weight:700;}
+.c-green .live i{color:var(--green);}
+.c-amber .live i{color:var(--amber);}
+.c-blue .live i{color:var(--blue);}
+.c-red .live i{color:var(--red);}
+.c-orange .live i{color:var(--orange);}
+.c-purple .live i{color:#b9a4ff;}
+
+/* ===== 亮点条 ===== */
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.hl{padding:24px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left;}
+.hl .num{font-size:28px;font-weight:900;background:linear-gradient(100deg,var(--green),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;margin-bottom:6px;}
+.hl .t{font-size:14px;font-weight:700;margin-bottom:4px;}
+.hl .d{font-size:12.5px;color:var(--dim);}
+
+/* ===== 下载区 ===== */
+.download-wrap{position:relative;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(111,208,140,.55),rgba(255,209,102,.4),rgba(90,169,255,.3));}
+.download-inner{border-radius:23px;background:linear-gradient(170deg,#171b25,#10131b);padding:46px 42px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+.dl-left h2{font-size:30px;font-weight:800;margin-bottom:12px;}
+.dl-left p{color:var(--sub);font-size:14.5px;margin-bottom:26px;max-width:460px;}
+.btn-dl{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;font-size:17px;border-radius:14px;background:linear-gradient(135deg,var(--green),#3fb37c);color:#052014;font-weight:800;box-shadow:0 12px 34px rgba(111,208,140,.32);transition:transform .2s,box-shadow .2s;}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(111,208,140,.46);}
+.btn-dl svg{width:22px;height:22px;}
+.dl-note{font-size:12.5px;color:var(--dim);margin-top:14px;}
+.dl-info{display:flex;flex-direction:column;gap:12px;}
+.dl-item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);}
+.dl-item .step{width:26px;height:26px;border-radius:8px;flex:none;background:rgba(111,208,140,.14);color:var(--green);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.dl-item .txt b{display:block;font-size:14px;margin-bottom:2px;}
+.dl-item .txt span{font-size:12.5px;color:var(--sub);}
+.dl-item .txt a{color:var(--blue);border-bottom:1px dashed rgba(90,169,255,.5);}
+
+/* ===== FAQ ===== */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.qa{padding:22px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);}
+.qa h4{font-size:15px;font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start;}
+.qa h4 span{color:var(--green);font-weight:900;flex:none;}
+.qa p{font-size:13.5px;color:var(--sub);line-height:1.8;padding-left:22px;}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);margin-top:20px;}
+.foot{max-width:1120px;margin:0 auto;padding:28px 24px 36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;}
+.foot .brand{font-size:14px;gap:10px;color:var(--sub);font-weight:600;}
+.foot .brand img{width:26px;height:26px;border-radius:7px;}
+
+/* 滚动出现动画 */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* 响应式 */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:48px;}
+  h1{font-size:40px;}
+  .hero-visual{min-height:440px;}
+  .features{grid-template-columns:1fr 1fr;}
+  .highlights{grid-template-columns:1fr 1fr;}
+  .download-inner{grid-template-columns:1fr;padding:34px 26px;gap:28px;}
+  .faq{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:560px){
+  h1{font-size:32px;}
+  .features{grid-template-columns:1fr;}
+  .highlights{grid-template-columns:1fr 1fr;}
+  .sec-head h2{font-size:26px;}
+  section{padding:52px 18px;}
+  .phone-frame img{width:250px;}
+  .chip1{left:-8px;top:14px;}
+  .chip2{right:-6px;}
+  .chip3{left:4px;}
+  .meta-row{gap:18px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="nav-iner">
+    <a class="brand" href="#top">
+      <img src="icon.png" alt="硬件温度监控图标">
+      <span>硬件温度监控</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">功能特性</a>
+      <a href="#highlights">为什么选它</a>
+      <a href="#download">下载使用</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-nav" href="hwmon-v1.0.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      下载
+    </a>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="top" style="padding-top:72px;padding-bottom:28px">
+  <div>
+    <div class="tag"><span class="dot"></span>Windows 10 / 11 · 免安装 · 绿色单文件</div>
+    <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
+    <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘的 12 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次，随开随用。</p>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="hwmon-v1.0.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        立即下载 v1.0
+      </a>
+      <a class="btn btn-ghost" href="#features">先看看功能</a>
+    </div>
+    <div class="meta-row">
+      <div><b>1.6 MB</b>压缩包大小</div>
+      <div><b>12 项</b>实时传感器读数</div>
+      <div><b>1 秒</b>刷新间隔</div>
+      <div><b>0 安装</b>解压双击即用</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="glow-ring"></div>
+    <div class="phone-frame">
+      <img src="window.png" alt="硬件温度监控软件界面截图">
+    </div>
+    <div class="chip chip1">
+      <span class="ic">❄️</span>
+      <div>CPU 温度<br><b>29.0°C</b></div>
+    </div>
+    <div class="chip chip2">
+      <span class="ic">⚡</span>
+      <div>整机功耗（估算）<br><b>≈ 99 W</b></div>
+    </div>
+    <div class="chip chip3">
+      <span class="ic">🧠</span>
+      <div>内存使用率<br><b>11.3/23.9G · 47%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 功能特性 ===== -->
+<section id="features">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">Features</div>
+    <h2>一个小窗口，12 项核心数据</h2>
+    <p>温度、占用、功耗同屏呈现，颜色随数值自动变化：绿色正常、黄色偏高、红色过热。</p>
+  </div>
+  <div class="features">
+    <div class="card c-green reveal">
+      <div class="ico">🌡️</div>
+      <h3>CPU 使用率 + 温度</h3>
+      <p>同一行左侧显示实时占用率（小字），右侧显示 CPU 封装温度（大字）。占用高变黄、温度高变红，一眼看清是不是在偷跑。</p>
+      <span class="live"><i>实时示例</i> 51% · 29.0°C</span>
+    </div>
+    <div class="card c-blue reveal">
+      <div class="ico">🎮</div>
+      <h3>显卡使用率 + 温度</h3>
+      <p>读取显卡核心温度与负载百分比，打游戏、跑渲染时能直观看到显卡是否吃满、散热是否跟得上。</p>
+      <span class="live"><i>实时示例</i> 8% · 23.0°C</span>
+    </div>
+    <div class="card c-amber reveal">
+      <div class="ico">⚡</div>
+      <h3>整机功耗（估算）</h3>
+      <p>把 CPU 封装功耗、显卡封装功耗相加，再加上主板 / 内存 / 硬盘等约 30W 固定余量，给出直观的整机功耗估算值。</p>
+      <span class="live"><i>实时示例</i> ≈ 99 W</span>
+    </div>
+    <div class="card c-purple reveal">
+      <div class="ico">🧠</div>
+      <h3>内存使用率</h3>
+      <p>同时给出已用 / 总容量（GB）和占用百分比，比如 11.3/23.9G 47%，开多标签页、跑大软件时心里有数。</p>
+      <span class="live"><i>实时示例</i> 11.3/23.9G 47%</span>
+    </div>
+    <div class="card c-orange reveal">
+      <div class="ico">🔩</div>
+      <h3>主板三路温度</h3>
+      <p>显示主板 CPU Core 与两路辅助温度传感器，自动过滤未接通道的异常假读数，只保留真实有效的温度。</p>
+      <span class="live"><i>实时示例</i> 31.0°C / 24.0°C / 23.0°C</span>
+    </div>
+    <div class="card c-red reveal">
+      <div class="ico">💾</div>
+      <h3>硬盘温度</h3>
+      <p>读取硬盘（NVMe / SATA）复合温度，长时间拷贝大文件、下载时留意硬盘是否过热降速。</p>
+      <span class="live"><i>实时示例</i> 27.0°C</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 为什么选它 ===== -->
+<section id="highlights" style="padding-top:10px">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">Why This App</div>
+    <h2>轻量、直观、不打扰</h2>
+  </div>
+  <div class="highlights">
+    <div class="hl reveal">
+      <div class="num">1.6MB</div>
+      <div class="t">体积极小</div>
+      <div class="d">压缩包仅约 1.6 MB，解压即用，不写注册表、不留后台服务。</div>
+    </div>
+    <div class="hl reveal">
+      <div class="num">1s</div>
+      <div class="t">每秒刷新</div>
+      <div class="d">温度、占用率、功耗逐秒更新，状态栏显示已识别的传感器数量。</div>
+    </div>
+    <div class="hl reveal">
+      <div class="num">置顶</div>
+      <div class="t">窗口悬浮</div>
+      <div class="d">标题栏「窗口置顶」一键切换，可一直悬浮在游戏或工作窗口旁边。</div>
+    </div>
+    <div class="hl reveal">
+      <div class="num">12</div>
+      <div class="t">读数齐全</div>
+      <div class="d">温度、功耗、使用率一屏看全，告别多个软件来回切换。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 下载 ===== -->
+<section id="download" style="padding-top:26px">
+  <div class="download-wrap reveal">
+    <div class="download-inner">
+      <div class="dl-left">
+        <h2>下载并开始监控</h2>
+        <p>下载 ZIP 压缩包，解压到任意文件夹，双击「硬件温度监控.exe」即可运行。首次启动请在系统权限弹窗点「是」。</p>
+        <a class="btn-dl" href="hwmon-v1.0.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          下载 硬件温度监控 v1.0
+        </a>
+        <div class="dl-note">文件名：硬件温度监控-v1.0.zip · 约 1.6 MB · 适用于 Windows 10 / 11 64 位</div>
+      </div>
+      <div class="dl-info">
+        <div class="dl-item">
+          <div class="step">1</div>
+          <div class="txt"><b>下载并解压</b><span>把 ZIP 解压到任意目录（建议不要放在需要管理员权限的系统目录）。</span></div>
+        </div>
+        <div class="dl-item">
+          <div class="step">2</div>
+          <div class="txt"><b>双击运行</b><span>打开「硬件温度监控.exe」，在 UAC 弹窗点「是」，程序会自动读取传感器并显示数据。</span></div>
+        </div>
+        <div class="dl-item">
+          <div class="step">3</div>
+          <div class="txt"><b>可选：安装 PawnIO 驱动</b><span>个别电脑若 CPU / 显卡温度显示为“--”，请安装 PawnIO 传感器驱动：<a href="https://github.com/namazso/PawnIO.Setup/releases" target="_blank" rel="noopener">GitHub Releases</a></span></div>
+        </div>
+        <div class="dl-item">
+          <div class="step">4</div>
+          <div class="txt"><b>需要开机自启？</b><span>在「任务计划程序」新建任务：触发器选“登录时”，操作选本程序，并勾选“使用最高权限运行”。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 常见问题 ===== -->
+<section id="faq" style="padding-top:26px">
+  <div class="sec-head reveal">
+    <div class="sec-kicker">FAQ</div>
+    <h2>常见问题</h2>
+  </div>
+  <div class="faq">
+    <div class="qa reveal">
+      <h4><span>Q</span>为什么打开时要管理员权限？</h4>
+      <p>读取 CPU、主板、显卡的底层温度与功耗传感器需要管理员权限，这是 Windows 的限制，不是软件在后台做什么。点「是」即可。</p>
+    </div>
+    <div class="qa reveal">
+      <h4><span>Q</span>CPU 或显卡温度显示“--”怎么办？</h4>
+      <p>说明系统底层传感器驱动尚未就绪。请到 PawnIO 官方页面下载安装驱动后重启程序；部分老显卡或虚拟机环境本身不提供温度传感器。</p>
+    </div>
+    <div class="qa reveal">
+      <h4><span>Q</span>整机功耗为什么是“估算”？</h4>
+      <p>普通电脑无法读到墙插市电功率，软件按「CPU 封装功耗 + 显卡封装功耗 + 约 30W 其它硬件余量」估算，用于判断大致负载水平，不作为电费计量依据。</p>
+    </div>
+    <div class="qa reveal">
+      <h4><span>Q</span>会不会拖慢电脑？</h4>
+      <p>程序只有一个轻量窗口，每秒读取一次传感器，无网络请求、无广告、无后台常驻服务，资源占用极低，关掉窗口即退出。</p>
+    </div>
+    <div class="qa reveal">
+      <h4><span>Q</span>支持哪些系统？</h4>
+      <p>Windows 10 / Windows 11 64 位。需要 .NET Framework 4.x（Win10/11 系统自带），无需额外安装运行库。</p>
+    </div>
+    <div class="qa reveal">
+      <h4><span>Q</span>数据会上传吗？</h4>
+      <p>不会。所有传感器读数都只在本机显示，软件不联网、不收集、不上传任何信息。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img src="icon.png" alt="图标">
+      <span>硬件温度监控</span>
+    </div>
+    <div>传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit">〖ICP备案号待填写〗</a></div>
+  </div>
+</footer>
+
+<script>
+// 滚动进入时渐显
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(list){
+    list.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>
