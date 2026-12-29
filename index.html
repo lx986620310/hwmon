@@ -224,7 +224,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <a class="brand" href="#top">
       <img src="icon.png" alt="硬件温度监控图标">
       <span>硬件温度监控</span>
-      <span class="ver-badge" data-latest-ver>v1.0</span>
+      <span class="ver-badge" data-latest-ver>v1.1 小温</span>
     </a>
     <nav class="nav-links">
       <a href="#features">功能特性</a>
@@ -233,7 +233,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <a href="#versions">版本记录</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-nav js-download" href="hwmon-v1.0.zip" download>
+    <a class="btn btn-nav js-download" href="hwmon-v1.1.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       下载
     </a>
@@ -247,9 +247,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
     <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘的 12 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次，随开随用。</p>
     <div class="hero-cta">
-      <a class="btn btn-main js-download" href="hwmon-v1.0.zip" download>
+      <a class="btn btn-main js-download" href="hwmon-v1.1.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        立即下载 <span data-latest-ver>v1.0</span>
+        立即下载 <span data-latest-ver>v1.1 小温</span>
       </a>
       <a class="btn btn-ghost" href="#features">先看看功能</a>
     </div>
@@ -365,11 +365,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="dl-left">
         <h2>下载并开始监控</h2>
         <p>下载 ZIP 压缩包，解压到任意文件夹，双击「硬件温度监控.exe」即可运行。首次启动请在系统权限弹窗点「是」。</p>
-        <a class="btn-dl js-download" href="hwmon-v1.0.zip" download>
+        <a class="btn-dl js-download" href="hwmon-v1.1.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          下载 硬件温度监控 <span data-latest-ver>v1.0</span>
+          下载 硬件温度监控 <span data-latest-ver>v1.1 小温</span>
         </a>
-        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.0.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
+        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.1.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
       </div>
       <div class="dl-info">
         <div class="dl-item">
@@ -404,13 +404,28 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <!-- 静态兜底：脚本会读取 versions.json 后自动渲染最新列表 -->
     <article class="ver-card latest">
       <div class="ver-top">
-        <div class="ver-name">v1.0 <span class="ver-tag">最新</span></div>
+        <div class="ver-name">v1.1 小温 <span class="ver-tag">最新</span></div>
+        <div class="ver-date">2026-12-29</div>
+      </div>
+      <ul class="ver-notes">
+        <li>版本代号「小温」：程序标题栏新增版本号与代号显示，文件属性版本号升级为 1.1.0.0。</li>
+        <li>保留 12 项实时读数：CPU / 显卡使用率与温度同行显示，另有 CPU 功耗、显卡功耗、整机功耗估算、内存使用率、主板三路温度、硬盘温度。</li>
+        <li>每秒刷新一次，支持窗口置顶，窗口尺寸 300×560。</li>
+      </ul>
+      <div class="ver-foot">
+        <a class="ver-dl" href="hwmon-v1.1.zip" download>下载 v1.1</a>
+        <span class="ver-meta">hwmon-v1.1.zip · 1.6 MB</span>
+      </div>
+      <div class="ver-sha"><span>SHA-256</span><code>88a4ce0fa6bb8df035ff88d29016497722e3d324a7f21d818eaa1cc6ab88476d</code></div>
+    </article>
+    <article class="ver-card">
+      <div class="ver-top">
+        <div class="ver-name">v1.0</div>
         <div class="ver-date">2026-12-29</div>
       </div>
       <ul class="ver-notes">
         <li>首个公开版本：CPU / 显卡使用率与温度同行显示，另有 CPU 功耗、显卡功耗、整机功耗估算、内存使用率、主板三路温度、硬盘温度，共 12 项读数。</li>
         <li>每秒刷新一次，支持窗口置顶，窗口尺寸 300×560。</li>
-        <li>配套提供开机自启设置指引与 PawnIO 传感器驱动说明。</li>
       </ul>
       <div class="ver-foot">
         <a class="ver-dl" href="hwmon-v1.0.zip" download>下载 v1.0</a>
@@ -462,7 +477,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <img src="icon.png" alt="图标">
       <span>硬件温度监控</span>
     </div>
-    <div>当前版本 <span data-latest-ver>v1.0</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
+    <div>当前版本 <span data-latest-ver>v1.1 小温</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
   </div>
 </footer>
 
@@ -500,7 +515,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       var isLatest = rel.version === latest;
       var card = el('article', 'ver-card' + (isLatest ? ' latest' : ''));
       var top = el('div', 'ver-top');
-      var name = el('div', 'ver-name', 'v' + rel.version);
+      var display = 'v' + rel.version + (rel.codename ? ' ' + rel.codename : '');
+      var name = el('div', 'ver-name', display);
       if(isLatest) name.appendChild(el('span', 'ver-tag', '最新'));
       top.appendChild(name);
       top.appendChild(el('div', 'ver-date', rel.date || ''));
@@ -543,7 +559,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     if(rel.file){
       document.querySelectorAll('a.js-download').forEach(function(a){ a.href = rel.file; });
     }
-    document.querySelectorAll('[data-latest-ver]').forEach(function(n){ n.textContent = 'v' + latest; });
+    var displayLatest = 'v' + latest + (rel.codename ? ' ' + rel.codename : '');
+    document.querySelectorAll('[data-latest-ver]').forEach(function(n){ n.textContent = displayLatest; });
     document.querySelectorAll('[data-latest-file]').forEach(function(n){ n.textContent = rel.file || ''; });
     document.querySelectorAll('[data-latest-size]').forEach(function(n){ n.textContent = rel.size || ''; });
     renderList(sorted, latest);

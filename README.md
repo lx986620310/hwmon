@@ -21,4 +21,4 @@
 4. 在 `CHANGELOG.md` 顶部补充本版本更新内容。
 5. 提交到 `main` 分支，等待 1–2 分钟 GitHub Pages 自动更新。
 
-> `versions.json` 字段说明：`version`（版本号，不带 v）、`date`（YYYY-MM-DD）、`file`（安装包文件名）、`size`（展示用大小）、`size_bytes`（字节数）、`sha256`（小写十六进制）、`notes`（更新要点字符串数组）。
+> `versions.json` 字段说明：`version`（版本号，不带 v）、`codename`（可选，版本代号，如「小温」）、`date`（YYYY-MM-DD）、`file`（安装包文件名）、`size`（展示用大小）、`size_bytes`（字节数）、`sha256`（小写十六进制）、`notes`（更新要点字符串数组）。
