@@ -225,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <a class="brand" href="#top">
       <img src="icon.png" alt="硬件温度监控图标">
       <span>硬件温度监控</span>
-      <span class="ver-badge" data-latest-ver>v1.2 清风</span>
+      <span class="ver-badge" data-latest-ver>v1.2.1 清风</span>
     </a>
     <nav class="nav-links">
       <a href="#features">功能特性</a>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <a href="#versions">版本记录</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-nav js-download" href="hwmon-v1.2.zip" download>
+    <a class="btn btn-nav js-download" href="hwmon-v1.2.1.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       下载
     </a>
@@ -248,9 +248,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
     <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘的 12 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次；还能给主板风扇切换自动 / 手动调速，随开随用。</p>
     <div class="hero-cta">
-      <a class="btn btn-main js-download" href="hwmon-v1.2.zip" download>
+      <a class="btn btn-main js-download" href="hwmon-v1.2.1.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        立即下载 <span data-latest-ver>v1.2 清风</span>
+        立即下载 <span data-latest-ver>v1.2.1 清风</span>
       </a>
       <a class="btn btn-ghost" href="#features">先看看功能</a>
     </div>
@@ -328,8 +328,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     </div>
     <div class="card c-blue card-full reveal">
       <div class="ico">🌀</div>
-      <h3>风扇转速控制（v1.2 新增）</h3>
-      <p>自动识别有转速反馈的主板风扇通道，实时显示 RPM 转速。点击「模式」按钮即可在自动与手动之间切换：自动模式跟随主板 BIOS 风扇曲线；手动模式可拖动滑块调节 30%–100% 占空比。内置安全保护：手动最低 30% 防止风扇停转，CPU 达到 85℃ 自动恢复默认，关闭程序时也会自动还原主板自动控制。</p>
+      <h3>风扇转速控制（v1.2 新增 · v1.2.1 优化）</h3>
+      <p>自动识别有转速反馈的主板风扇通道，实时显示 RPM 转速。点击「模式」按钮即可在自动与手动之间切换：自动模式跟随主板 BIOS 风扇曲线；手动模式可拖动滑块调节 30%–100% 占空比。手动模式会一直保持，不再自动切回自动；若 CPU 达到 90℃ 并持续 3 秒，会临时提速到 100% 保护，降温到 85℃ 以下后恢复你设定的手动占空比；关闭程序时也会自动还原主板自动控制。</p>
       <span class="live"><i>实时示例</i> 风扇 #5 · 1136 RPM · 自动 61%</span>
     </div>
   </div>
@@ -372,11 +372,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="dl-left">
         <h2>下载并开始监控</h2>
         <p>下载 ZIP 压缩包，解压到任意文件夹，双击「硬件温度监控.exe」即可运行。首次启动请在系统权限弹窗点「是」。</p>
-        <a class="btn-dl js-download" href="hwmon-v1.2.zip" download>
+        <a class="btn-dl js-download" href="hwmon-v1.2.1.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          下载 硬件温度监控 <span data-latest-ver>v1.2 清风</span>
+          下载 硬件温度监控 <span data-latest-ver>v1.2.1 清风</span>
         </a>
-        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.2.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
+        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.2.1.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
       </div>
       <div class="dl-info">
         <div class="dl-item">
@@ -411,7 +411,23 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <!-- 静态兜底：脚本会读取 versions.json 后自动渲染最新列表 -->
     <article class="ver-card latest">
       <div class="ver-top">
-        <div class="ver-name">v1.2 清风 <span class="ver-tag">最新</span></div>
+        <div class="ver-name">v1.2.1 清风 <span class="ver-tag">最新</span></div>
+        <div class="ver-date">2026-12-31</div>
+      </div>
+      <ul class="ver-notes">
+        <li>修复手动调速被自动切回自动模式的问题：现在手动模式会保持选中，不再自动切回自动。</li>
+        <li>高温保护升级：手动模式下 CPU ≥90℃ 持续 3 秒时临时提速到 100% 保护，温度降到 85℃ 以下后恢复你设定的手动占空比。</li>
+        <li>启动时自动把风扇通道复位为硬件默认，避免异常退出残留手动占空比；标题栏与文件版本升级为 v1.2.1 / 1.2.1.0。</li>
+      </ul>
+      <div class="ver-foot">
+        <a class="ver-dl" href="hwmon-v1.2.1.zip" download>下载 v1.2.1</a>
+        <span class="ver-meta">hwmon-v1.2.1.zip · 1.6 MB</span>
+      </div>
+      <div class="ver-sha"><span>SHA-256</span><code>7a06431076c3bbd036517a81f15ce66b077dde68d058807ef79aa1f1da144d9e</code></div>
+    </article>
+    <article class="ver-card">
+      <div class="ver-top">
+        <div class="ver-name">v1.2 清风</div>
         <div class="ver-date">2026-12-30</div>
       </div>
       <ul class="ver-notes">
@@ -492,7 +508,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     </div>
     <div class="qa reveal">
       <h4><span>Q</span>风扇调速安全吗？</h4>
-      <p>手动模式最低 30% 防止风扇停转，CPU 达到 85℃ 会自动恢复主板默认控制，关闭程序或重启电脑也会恢复自动。仅列出有转速反馈的主板风扇通道；显卡风扇仍由显卡驱动自动控制。</p>
+      <p>手动模式最低 30% 防止风扇停转；手动模式会一直保持不切回自动，若 CPU 达到 90℃ 并持续 3 秒会临时提速到 100% 保护，降温到 85℃ 以下后恢复手动设定，关闭程序或重启电脑也会恢复自动。仅列出有转速反馈的主板风扇通道；显卡风扇仍由显卡驱动自动控制。</p>
     </div>
   </div>
 </section>
@@ -504,7 +520,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <img src="icon.png" alt="图标">
       <span>硬件温度监控</span>
     </div>
-    <div>当前版本 <span data-latest-ver>v1.2 清风</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
+    <div>当前版本 <span data-latest-ver>v1.2.1 清风</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
   </div>
 </footer>
 
