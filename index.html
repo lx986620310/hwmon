@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>硬件温度监控 · 轻量实时硬件监控工具</title>
-<meta name="description" content="硬件温度监控是一款轻量的 Windows 实时硬件监控小工具：CPU / 显卡温度与使用率、整机功耗估算、内存占用、主板与硬盘温度，12 项数据每秒刷新，并支持主板风扇转速控制，免安装直接使用。">
+<meta name="description" content="硬件温度监控是一款轻量的 Windows 实时硬件监控小工具：CPU / 显卡温度与使用率、整机功耗估算、内存占用、主板与硬盘温度、水泵转速，13 项数据每秒刷新，并支持主板风扇转速控制，免安装直接使用。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
@@ -225,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <a class="brand" href="#top">
       <img src="icon.png" alt="硬件温度监控图标">
       <span>硬件温度监控</span>
-      <span class="ver-badge" data-latest-ver>v1.2.1 清风</span>
+      <span class="ver-badge" data-latest-ver>v1.2.2 水泵</span>
     </a>
     <nav class="nav-links">
       <a href="#features">功能特性</a>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <a href="#versions">版本记录</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-nav js-download" href="hwmon-v1.2.1.zip" download>
+    <a class="btn btn-nav js-download" href="hwmon-v1.2.2.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       下载
     </a>
@@ -246,17 +246,17 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
   <div>
     <div class="tag"><span class="dot"></span>Windows 10 / 11 · 免安装 · 绿色单文件</div>
     <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
-    <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘的 12 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次；还能给主板风扇切换自动 / 手动调速，随开随用。</p>
+    <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘与水泵的 13 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实测算估算，每秒刷新一次；还能给主板风扇切换自动 / 手动调速，随开随用。</p>
     <div class="hero-cta">
-      <a class="btn btn-main js-download" href="hwmon-v1.2.1.zip" download>
+      <a class="btn btn-main js-download" href="hwmon-v1.2.2.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        立即下载 <span data-latest-ver>v1.2.1 清风</span>
+        立即下载 <span data-latest-ver>v1.2.2 水泵</span>
       </a>
       <a class="btn btn-ghost" href="#features">先看看功能</a>
     </div>
     <div class="meta-row">
       <div><b>1.6 MB</b>压缩包大小</div>
-      <div><b>12 项</b>实时传感器读数</div>
+      <div><b>13 项</b>实时传感器读数</div>
       <div><b>1 秒</b>刷新间隔</div>
       <div><b>0 安装</b>解压双击即用</div>
     </div>
@@ -286,8 +286,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
 <section id="features">
   <div class="sec-head reveal">
     <div class="sec-kicker">Features</div>
-    <h2>一个小窗口，12 项核心数据 + 风扇调速</h2>
-    <p>温度、占用、功耗同屏呈现，颜色随数值自动变化：绿色正常、黄色偏高、红色过热；还能直接调节主板风扇转速。</p>
+    <h2>一个小窗口，13 项核心数据 + 风扇 / 水泵调速</h2>
+    <p>温度、占用、功耗、水泵转速同屏呈现，颜色随数值自动变化：绿色正常、黄色偏高、红色过热或水泵停转；还能直接调节主板风扇转速。</p>
   </div>
   <div class="features">
     <div class="card c-green reveal">
@@ -328,9 +328,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     </div>
     <div class="card c-blue card-full reveal">
       <div class="ico">🌀</div>
-      <h3>风扇转速控制（v1.2 新增 · v1.2.1 优化）</h3>
-      <p>自动识别有转速反馈的主板风扇通道，实时显示 RPM 转速。点击「模式」按钮即可在自动与手动之间切换：自动模式跟随主板 BIOS 风扇曲线；手动模式可拖动滑块调节 30%–100% 占空比。手动模式会一直保持，不再自动切回自动；若 CPU 达到 90℃ 并持续 3 秒，会临时提速到 100% 保护，降温到 85℃ 以下后恢复你设定的手动占空比；关闭程序时也会自动还原主板自动控制。</p>
-      <span class="live"><i>实时示例</i> 风扇 #5 · 1136 RPM · 自动 61%</span>
+      <h3>风扇 / 水泵转速控制（v1.2 新增 · v1.2.2 优化）</h3>
+      <p>主读数区新增「水泵转速」实时显示（读取主板 Fan #2 通道，0 RPM 标红），控制区同步识别为「水泵」与「风扇 #x」。自动识别有转速反馈的主板通道并显示 RPM；点击「模式」按钮在自动与手动间切换：自动跟随主板 BIOS 曲线；手动可拖滑块调节 30%–100% 占空比。手动模式会一直保持；CPU ≥90℃ 持续 3 秒临时提速 100% 保护，降温到 85℃ 以下恢复手动设定；关闭程序自动还原主板自动控制。</p>
+      <span class="live"><i>实时示例</i> 水泵 1675 RPM · 风扇 #5 729 RPM · 自动</span>
     </div>
   </div>
 </section>
@@ -358,9 +358,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="d">标题栏「窗口置顶」一键切换，可一直悬浮在游戏或工作窗口旁边。</div>
     </div>
     <div class="hl reveal">
-      <div class="num">12</div>
+      <div class="num">13</div>
       <div class="t">读数齐全</div>
-      <div class="d">温度、功耗、使用率一屏看全，告别多个软件来回切换。</div>
+      <div class="d">温度、功耗、使用率、水泵转速一屏看全，告别多个软件来回切换。</div>
     </div>
   </div>
 </section>
@@ -372,11 +372,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="dl-left">
         <h2>下载并开始监控</h2>
         <p>下载 ZIP 压缩包，解压到任意文件夹，双击「硬件温度监控.exe」即可运行。首次启动请在系统权限弹窗点「是」。</p>
-        <a class="btn-dl js-download" href="hwmon-v1.2.1.zip" download>
+        <a class="btn-dl js-download" href="hwmon-v1.2.2.zip" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          下载 硬件温度监控 <span data-latest-ver>v1.2.1 清风</span>
+          下载 硬件温度监控 <span data-latest-ver>v1.2.2 水泵</span>
         </a>
-        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.2.1.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
+        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.2.2.zip</span> · 约 <span data-latest-size>1.6 MB</span> · 适用于 Windows 10 / 11 64 位</div>
       </div>
       <div class="dl-info">
         <div class="dl-item">
@@ -411,7 +411,23 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <!-- 静态兜底：脚本会读取 versions.json 后自动渲染最新列表 -->
     <article class="ver-card latest">
       <div class="ver-top">
-        <div class="ver-name">v1.2.1 清风 <span class="ver-tag">最新</span></div>
+        <div class="ver-name">v1.2.2 水泵 <span class="ver-tag">最新</span></div>
+        <div class="ver-date">2026-12-31</div>
+      </div>
+      <ul class="ver-notes">
+        <li>新增独立「水泵转速」读数：读取主板 Fan #2 通道，绿色表示水泵运转中，红色表示转速为 0。</li>
+        <li>风扇控制区标题改为「风扇 / 水泵控制」，Fan #2 通道显示为「水泵」，其余通道仍显示为「风扇 #x」。</li>
+        <li>窗口高度随读数增加自动调整；标题栏与文件版本升级为 v1.2.2 水泵 / 1.2.2.0。</li>
+      </ul>
+      <div class="ver-foot">
+        <a class="ver-dl" href="hwmon-v1.2.2.zip" download>下载 v1.2.2</a>
+        <span class="ver-meta">hwmon-v1.2.2.zip · 1.6 MB</span>
+      </div>
+      <div class="ver-sha"><span>SHA-256</span><code>5d7660680caedb24e4e87ae7382fbb6c9b896b99e50265e546e4ce0e6313acef</code></div>
+    </article>
+    <article class="ver-card">
+      <div class="ver-top">
+        <div class="ver-name">v1.2.1 清风</div>
         <div class="ver-date">2026-12-31</div>
       </div>
       <ul class="ver-notes">
@@ -507,7 +523,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <p>不会。所有传感器读数都只在本机显示，软件不联网、不收集、不上传任何信息。</p>
     </div>
     <div class="qa reveal">
-      <h4><span>Q</span>风扇调速安全吗？</h4>
+      <h4><span>Q</span>风扇 / 水泵调速安全吗？</h4>
       <p>手动模式最低 30% 防止风扇停转；手动模式会一直保持不切回自动，若 CPU 达到 90℃ 并持续 3 秒会临时提速到 100% 保护，降温到 85℃ 以下后恢复手动设定，关闭程序或重启电脑也会恢复自动。仅列出有转速反馈的主板风扇通道；显卡风扇仍由显卡驱动自动控制。</p>
     </div>
   </div>
@@ -520,7 +536,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <img src="icon.png" alt="图标">
       <span>硬件温度监控</span>
     </div>
-    <div>当前版本 <span data-latest-ver>v1.2.1 清风</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
+    <div>当前版本 <span data-latest-ver>v1.2.2 水泵</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
   </div>
 </footer>
 
