@@ -10,7 +10,7 @@
 
 - 顶部导航、首屏和下载区的版本号、下载链接自动指向 `latest` 的安装程序（`installer` 字段，缺省回退到 `file`）
 - 「版本记录」区显示每个版本的日期、更新内容、下载按钮和 SHA-256 校验码（优先显示安装程序的 `installer_sha256`）
-- 当前版本提供 Windows 安装程序 `hwmon-v1.3.0-setup.exe`：安装到 Program Files、创建快捷方式与开机自启任务、注册卸载程序
+- 当前版本提供 Windows 安装程序 `hwmon-v1.4.0-setup.exe`：安装到 Program Files、创建快捷方式与开机自启任务、注册卸载程序
 - 旧版本安装包保留在仓库根目录，文件名带版本号（如 `hwmon-v1.0.zip`），不会覆盖
 - 详细更新日志见 `CHANGELOG.md`
 
