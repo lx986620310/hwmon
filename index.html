@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>硬件温度监控 · 轻量实时硬件监控工具</title>
-<meta name="description" content="硬件温度监控是一款轻量的 Windows 实时硬件监控小工具：CPU / 显卡温度与使用率、整机功耗估算、内存占用、主板与硬盘温度、水泵转速，13 项数据每秒刷新；支持主板风扇 0-100% 手动调速与百分比直接输入，点击关闭自动最小化到系统托盘继续后台监控，提供安装程序一键安装。">
+<meta name="description" content="硬件温度监控是一款轻量的 Windows 实时硬件监控小工具：CPU / 显卡温度与使用率、整机功耗估算、内存占用、主板与硬盘温度、水泵转速，13 项数据每秒刷新；自动模式 CPU ≤45℃ 时风扇以最低风速 0% 运行、≥47℃ 恢复主板自动，支持主板风扇 0-100% 手动调速与百分比直接输入，点击关闭自动最小化到系统托盘继续后台监控，提供安装程序一键安装。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
 <style>
@@ -225,7 +225,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <a class="brand" href="#top">
       <img src="icon.png" alt="硬件温度监控图标">
       <span>硬件温度监控</span>
-      <span class="ver-badge" data-latest-ver>v1.4.0 托盘调速</span>
+      <span class="ver-badge" data-latest-ver>v1.5.0 低温低速</span>
     </a>
     <nav class="nav-links">
       <a href="#features">功能特性</a>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <a href="#versions">版本记录</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-nav js-download" href="hwmon-v1.4.0-setup.exe" download>
+    <a class="btn btn-nav js-download" href="hwmon-v1.5.0-setup.exe" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       下载
     </a>
@@ -246,16 +246,16 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
   <div>
     <div class="tag"><span class="dot"></span>Windows 10 / 11 · 一键安装 · 自动创建快捷方式</div>
     <h1>看得见的<span class="grad">温度与功耗</span><br>硬件状态一目了然</h1>
-    <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘与水泵的 13 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实时估算，每秒刷新一次；还能给主板风扇切换自动 / 手动调速（0-100% 可拖动或直接输入），点关闭按钮自动缩到系统托盘继续后台监控。</p>
+    <p class="subtitle">硬件温度监控把 CPU、显卡、内存、主板、硬盘与水泵的 13 项关键数据收进一个小窗口：温度和占用率同行显示，整机功耗实时估算，每秒刷新一次；自动模式 CPU ≤45℃ 时风扇以最低风速 0% 运行、≥47℃ 恢复主板自动；也能切到手动 0-100% 拖动或直接输入，点关闭按钮自动缩到系统托盘继续后台监控。</p>
     <div class="hero-cta">
-      <a class="btn btn-main js-download" href="hwmon-v1.4.0-setup.exe" download>
+      <a class="btn btn-main js-download" href="hwmon-v1.5.0-setup.exe" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        立即下载 <span data-latest-ver>v1.4.0 托盘调速</span>
+        立即下载 <span data-latest-ver>v1.5.0 低温低速</span>
       </a>
       <a class="btn btn-ghost" href="#features">先看看功能</a>
     </div>
     <div class="meta-row">
-      <div><b>1.9 MB</b>安装程序大小</div>
+      <div><b>1.8 MB</b>安装程序大小</div>
       <div><b>13 项</b>实时传感器读数</div>
       <div><b>1 秒</b>刷新间隔</div>
       <div><b>1 键</b>安装完成即用</div>
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
   <div class="sec-head reveal">
     <div class="sec-kicker">Features</div>
     <h2>一个小窗口，13 项核心数据 + 风扇 / 水泵调速</h2>
-    <p>温度、占用、功耗、水泵转速同屏呈现，颜色随数值自动变化：绿色正常、黄色偏高、红色过热或水泵停转；还能直接调节主板风扇转速、直接输入百分比，关闭窗口自动收进托盘继续监控。</p>
+    <p>温度、占用、功耗、水泵转速同屏呈现，颜色随数值自动变化：绿色正常、黄色偏高、红色过热或水泵停转；自动模式 CPU ≤45℃ 时风扇最低速运行、升温后恢复主板自动；也能手动调节 0-100% 或直接输入百分比，关闭窗口自动收进托盘继续监控。</p>
   </div>
   <div class="features">
     <div class="card c-green reveal">
@@ -327,6 +327,12 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <span class="live"><i>实时示例</i> 27.0°C</span>
     </div>
     <div class="card c-green card-full reveal">
+      <div class="ico">🌡️</div>
+      <h3>低温自动低速（v1.5.0 新增）</h3>
+      <p>自动模式下，CPU 温度不超过 45℃ 时风扇自动切到最低风速 0%，模式按钮显示「自动·低速」；温度回升到 47℃ 及以上恢复主板自动曲线，45～47℃ 保持回差避免频繁切换。低温规则只作用于风扇，水泵始终跟随主板自动控制；手动模式仍按你设定的转速运行，不受低温规则覆盖。若主板默认风速异常读成 0%，软件会自动切到「自动·安全」并以 50% 安全风速运行，避免高温停转。</p>
+      <span class="live"><i>实时示例</i> CPU 45.0°C · 自动·低速 · 风扇 #5 0% / 0 RPM</span>
+    </div>
+    <div class="card c-green card-full reveal">
       <div class="ico">📌</div>
       <h3>关闭到系统托盘（v1.4.0 新增）</h3>
       <p>点击窗口右上角关闭按钮不再直接退出，而是最小化到系统托盘继续在后台监控并保持风扇控制；首次最小化会弹出气泡提示。双击托盘图标可恢复主窗口，右键托盘图标可选择「显示主窗口」或「退出」。只有在托盘菜单点「退出」或系统关机 / 注销时才真正结束程序，并把手动调速过的风扇 / 水泵恢复为硬件默认自动控制。</p>
@@ -336,13 +342,13 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="ico">🔄</div>
       <h3>在线检查更新（v1.3.0 新增）</h3>
       <p>标题栏新增「检查更新」按钮：点击后自动读取官网版本信息并对比当前版本。已是最新版会弹窗提示；发现新版本时可一键下载安装包，自动校验 SHA-256、解压覆盖并重启程序。更新失败会给出明确提示，不会影响正在运行的程序和数据。</p>
-      <span class="live"><i>实时示例</i> 当前已是最新版本 v1.4.0</span>
+      <span class="live"><i>实时示例</i> 当前已是最新版本 v1.5.0</span>
     </div>
     <div class="card c-blue card-full reveal">
       <div class="ico">🌀</div>
-      <h3>风扇 / 水泵转速控制（v1.2 新增 · v1.4 升级）</h3>
-      <p>主读数区实时显示「水泵转速」（读取主板 Fan #2 通道，0 RPM 标红），控制区同步识别为「水泵」与「风扇 #x」。自动识别有转速反馈的主板通道并显示 RPM；点击「模式」按钮在自动与手动间切换：自动跟随主板 BIOS 曲线；手动可拖滑块在 0%–100% 之间调节占空比，也可以在滑块右侧输入框直接输入 0-100 的百分比，按回车生效、按 Esc 取消。手动模式会一直保持；CPU ≥90℃ 持续 3 秒临时提速 100% 保护，降温到 85℃ 以下恢复手动设定；真正退出程序时自动还原主板自动控制。</p>
-      <span class="live"><i>实时示例</i> 水泵 2755 RPM · 风扇 #5 0% 手动 · 0 RPM</span>
+      <h3>风扇 / 水泵转速控制（v1.2 新增 · v1.4 升级 · v1.5 低温低速）</h3>
+      <p>主读数区实时显示「水泵转速」（读取主板 Fan #2 通道，0 RPM 标红），控制区同步识别为「水泵」与「风扇 #x」。自动识别有转速反馈的主板通道并显示 RPM；自动模式 CPU ≤45℃ 时风扇以最低风速 0% 运行，≥47℃ 恢复主板自动曲线；点击「模式」按钮在自动与手动间切换：手动可拖滑块在 0%–100% 之间调节占空比，也可以在滑块右侧输入框直接输入 0-100 的百分比，按回车生效、按 Esc 取消。手动模式会一直保持；CPU ≥90℃ 持续 3 秒临时提速 100% 保护，降温到 85℃ 以下恢复手动设定；真正退出程序时自动还原主板自动控制。</p>
+      <span class="live"><i>实时示例</i> 水泵 2801 RPM · 风扇 #5 自动·低速 0% · 0 RPM</span>
     </div>
   </div>
 </section>
@@ -355,9 +361,9 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
   </div>
   <div class="highlights">
     <div class="hl reveal">
-      <div class="num">1.9MB</div>
+      <div class="num">1.8MB</div>
       <div class="t">体积极小</div>
-      <div class="d">安装程序仅约 1.9 MB，安装后自动创建桌面快捷方式，可随时在系统「设置 → 应用」中卸载。</div>
+      <div class="d">安装程序仅约 1.8 MB，安装后自动创建桌面快捷方式，可随时在系统「设置 → 应用」中卸载。</div>
     </div>
     <div class="hl reveal">
       <div class="num">1s</div>
@@ -384,11 +390,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <div class="dl-left">
         <h2>下载并开始监控</h2>
         <p>下载安装程序后双击运行，按向导完成安装即可使用。安装程序会自动创建桌面与开始菜单快捷方式、开机自启任务和卸载程序。</p>
-        <a class="btn-dl js-download" href="hwmon-v1.4.0-setup.exe" download>
+        <a class="btn-dl js-download" href="hwmon-v1.5.0-setup.exe" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          下载安装程序 <span data-latest-ver>v1.4.0 托盘调速</span>
+          下载安装程序 <span data-latest-ver>v1.5.0 低温低速</span>
         </a>
-        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.4.0-setup.exe</span> · 约 <span data-latest-size>1.9 MB</span> · 适用于 Windows 10 / 11 64 位</div>
+        <div class="dl-note">文件名：<span data-latest-file>hwmon-v1.5.0-setup.exe</span> · 约 <span data-latest-size>1.8 MB</span> · 适用于 Windows 10 / 11 64 位</div>
       </div>
       <div class="dl-info">
         <div class="dl-item">
@@ -423,7 +429,24 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     <!-- 静态兜底：脚本会读取 versions.json 后自动渲染最新列表 -->
     <article class="ver-card latest">
       <div class="ver-top">
-        <div class="ver-name">v1.4.0 托盘调速 <span class="ver-tag">最新</span></div>
+        <div class="ver-name">v1.5.0 低温低速 <span class="ver-tag">最新</span></div>
+        <div class="ver-date">2027-01-01</div>
+      </div>
+      <ul class="ver-notes">
+        <li>自动模式新增「低温低速」：CPU 温度不超过 45℃ 时，风扇自动切到最低风速 0%，模式按钮显示「自动·低速」；回升到 47℃ 及以上恢复主板自动调速，45～47℃ 保持回差避免频繁切换。</li>
+        <li>低温最低速只作用于风扇，水泵仍由主板自动控制，不会自动停泵；手动模式仍按用户拖动或输入的值运行，不受低温规则影响。</li>
+        <li>安全兜底：若主板默认风速异常读取为 0%，自动切到「自动·安全」并以 50% 安全风速运行；CPU ≥90℃ 持续 3 秒仍临时提速 100% 保护。</li>
+        <li>记住识别过的风扇通道，低温 0 RPM 重启仍显示并可控制风扇行；标题栏与文件版本升级为 v1.5.0 低温低速 / 1.5.0.0。</li>
+      </ul>
+      <div class="ver-foot">
+        <a class="ver-dl" href="hwmon-v1.5.0-setup.exe" download>下载 v1.5.0</a>
+        <span class="ver-meta">hwmon-v1.5.0-setup.exe · 1.8 MB</span>
+      </div>
+      <div class="ver-sha"><span>SHA-256</span><code>639b5d716bb33aa4d81ab1696c736463c38e5441818ed7f616d9f4420a9f9380</code></div>
+    </article>
+    <article class="ver-card">
+      <div class="ver-top">
+        <div class="ver-name">v1.4.0 托盘调速</div>
         <div class="ver-date">2027-01-01</div>
       </div>
       <ul class="ver-notes">
@@ -574,7 +597,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
     </div>
     <div class="qa reveal">
       <h4><span>Q</span>风扇 / 水泵调速安全吗？</h4>
-      <p>手动模式可在 0%–100% 间调节：拖动滑块，或点击滑块右侧输入框直接输入 0-100 的数字并按回车；0% 会让风扇 / 水泵停转或降到最低，请确认散热安全后再长期使用。高温保护仍然生效：手动模式会一直保持不切回自动，若 CPU 达到 90℃ 并持续 3 秒会临时提速到 100% 保护，降温到 85℃ 以下后恢复手动设定；真正退出程序或重启电脑会恢复自动。仅列出有转速反馈的主板风扇通道；显卡风扇仍由显卡驱动自动控制。</p>
+      <p>自动模式遵守低温规则：CPU ≤45℃ 时风扇以最低风速 0% 运行，回升到 ≥47℃ 恢复主板自动曲线（45～47℃ 保持回差），水泵不参与低温最低速不会停泵；若主板默认风速异常为 0%，软件自动切到「自动·安全」并以 50% 安全风速运行。手动模式可在 0%–100% 间调节：拖动滑块，或点击滑块右侧输入框直接输入 0-100 的数字并按回车；0% 会让风扇 / 水泵停转或降到最低，请确认散热安全后再长期使用。高温保护仍然生效：CPU 达到 90℃ 并持续 3 秒会临时提速到 100% 保护，降温到 85℃ 以下后恢复原设定；真正退出程序或重启电脑会恢复自动。仅列出有转速反馈的主板风扇通道；显卡风扇仍由显卡驱动自动控制。</p>
     </div>
   </div>
 </section>
@@ -586,7 +609,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;}
       <img src="icon.png" alt="图标">
       <span>硬件温度监控</span>
     </div>
-    <div>当前版本 <span data-latest-ver>v1.4.0 托盘调速</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
+    <div>当前版本 <span data-latest-ver>v1.5.0 低温低速</span> · 传感器库 LibreHardwareMonitor（开源） · 仅供本机硬件监测参考 · © 2026</div>
   </div>
 </footer>
 
